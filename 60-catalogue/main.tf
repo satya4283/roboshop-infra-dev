@@ -12,7 +12,7 @@ resource "aws_instance" "catalogue" {
   )
 }
 
-resource "terraform_data" "catalogue" {
+resource "terraform_data" "bootstrap" {
   triggers_replace = [
     aws_instance.catalogue.id      
   ]
@@ -35,3 +35,12 @@ resource "terraform_data" "catalogue" {
     ]
   }
 }
+
+
+# resource "aws_ec2_instance_state" "catalogue" {
+#   instance_id = aws_instance.catalogue.id
+#   state       = "stopped"
+#   depends_on = [terraform_data.bootstrap]
+#   # force     = true # Optional: Set to true to force stop if graceful shutdown hangs
+# }
+
