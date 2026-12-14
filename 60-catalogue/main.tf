@@ -40,7 +40,7 @@ resource "terraform_data" "catalogue" {
 resource "aws_ec2_instance_state" "catalogue" {
   instance_id = aws_instance.catalogue.id
   state       = "stopped"
-  depends_on  = [terraform_data.bootstrap]
+  depends_on  = [terraform_data.catalogue]
   # force     = true # Optional: Set to true to force stop if graceful shutdown hangs
 }
 
