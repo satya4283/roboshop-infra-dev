@@ -10,7 +10,6 @@ locals {
     Project     = var.project
     Environment = var.environment
     Terraform   = "true"
-    Name        = "${var.project}-${var.environment}"
   }
 
   account_id = data.aws_caller_identity.current.account_id
