@@ -14,6 +14,9 @@ data "aws_ssm_parameter" "backend_alb_listener_arn" {
   name = "/${var.project}/${var.environment}/backend_alb_listener_arn"
 }
 
+output "backend_alb_arb" {
+  value = data.aws_ssm_parameter.backend_alb_listener_arn.value
+}
 
 data "aws_ami" "joindevops" {
   most_recent = true
