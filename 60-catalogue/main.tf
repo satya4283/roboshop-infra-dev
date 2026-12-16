@@ -36,15 +36,12 @@ resource "terraform_data" "catalogue" {
   }
 }
 
-
 resource "aws_ec2_instance_state" "catalogue" {
   instance_id = aws_instance.catalogue.id
   state       = "stopped"
   depends_on  = [terraform_data.catalogue]
   # force     = true # Optional: Set to true to force stop if graceful shutdown hangs
 }
-
-
 
 resource "aws_ami_from_instance" "catalogue" {
   name               = "${local.common_name}-catalogue-${var.app_version}-${aws_instance.catalogue.id}" # roboshop-dev-catalogue-v4-instance_id
@@ -58,7 +55,6 @@ resource "aws_ami_from_instance" "catalogue" {
     }
   )
 }
-
 
 resource "aws_launch_template" "catalogue" {
   name                                 = "${local.common_name}-catalogue"
@@ -97,7 +93,6 @@ resource "aws_launch_template" "catalogue" {
     }
   )
 }
-
 
 resource "aws_lb_target_group" "catalogue" {
   name                 = "${local.common_name}-catalogue"
@@ -170,7 +165,6 @@ resource "aws_autoscaling_policy" "catalogue" {
   }
 }
 
-
 resource "aws_lb_listener_rule" "catalogue" {
   listener_arn = local.backend_alb_listener_arn
   priority     = 10
@@ -188,3 +182,12 @@ resource "aws_lb_listener_rule" "catalogue" {
 }
 
 
+resource "terraform_data" "catalogue_delete" {
+  triggers_replace = [
+    aws_instance.catalogue.id
+  ]
+  depends_on = [aws_autoscaling_policy.catalogue]
+  provisioner "local-exec" {
+    command = "aws ec2 terminate-instances --instance-ids ${aws_instance.catalogue.id}"
+  }
+}
